@@ -1,82 +1,141 @@
-# 💧 PaddleGauge
+# PaddleGauge
 
-A real-time river level monitoring app built for paddlers — kayakers, canoeists, paddleboarders and anyone who needs to know what a river is doing before they get on the water. [Live demo](https://paddlegauge.netlify.app)
+PaddleGauge is a river level monitoring application designed for whitewater kayakers, canoeists and other paddlers.
 
-## What it does
+The application provides access to recent river level readings across England using the Environment Agency's flood-monitoring API, presenting gauge data through a simple, mobile-first interface.
 
-PaddleGauge lets you search for any river in England and quickly see the monitoring stations along it, including the latest water level readings and a plain-English status badge showing whether the river is running high, normal, or low.
+**Status:** In active development.
 
-Data is sourced from the [Environment Agency's Real Time flood-monitoring API](https://environment.data.gov.uk/flood-monitoring/doc/reference).
+**Live application:** [paddlegauge.netlify.app](https://paddlegauge.netlify.app)
 
 ## Features
 
-- **River search** with live autocomplete across all active monitoring stations in England
-- **Station cards** showing the latest reading for each station in metres or m³/s
-- **5-state status badges** — High, Nearly High, Normal, Nearly Low, Low — calculated against the Environment Agency's typical range data for each station
-- Clean dark UI designed for quick at-a-glance use
+- Search for rivers across England with live autocomplete.
+- View monitoring stations along a selected river.
+- Display the latest available water level and flow readings.
+- Classify readings using Environment Agency typical range data.
+- Display five river level classifications: High, Nearly High, Normal, Nearly Low and Low.
+- Responsive, mobile-first dark interface.
 
-## Tech
+## Tech Stack
 
-Vanilla JavaScript, HTML, CSS. No frameworks or build tools — just a frontend making direct calls to a public API.
+| Area | Technologies |
+|---|---|
+| Frontend | JavaScript, HTML, CSS |
+| Data source | Environment Agency flood-monitoring REST API |
+| Icons | Font Awesome |
+| Typography | Google Fonts |
+| Hosting | Netlify |
+| Version control | Git, GitHub |
+
+## Architecture
+
+PaddleGauge is a client-side application built without frontend frameworks or build tools. It communicates directly with the Environment Agency's public API.
+
+```text
+User Interface
+      |
+JavaScript Application
+      |
+Environment Agency REST API
+```
+
+The application retrieves active monitoring stations, extracts unique river names and provides autocomplete functionality.
+
+When a river is selected, individual station details are retrieved concurrently using `Promise.all()`. The returned data is normalised, processed and rendered as station cards containing readings and level classifications.
+
+## Project Structure
+
+```text
+paddle-gauge/
+├── index.html
+├── index.js
+├── styles.css
+├── .gitattributes
+├── .gitignore
+└── README.md
+```
+
+## Getting Started
+
+### Prerequisites
+
+- A modern web browser
+- Git
+- An internet connection
+
+### Clone the repository
+
+```bash
+git clone https://github.com/ToranMarriott/paddle-gauge.git
+cd paddle-gauge
+```
+
+Open `index.html` in a browser or serve the application using a local development server, such as the VS Code Live Server extension.
+
+No package installation, API keys or build steps are required.
+
+## Data Source
+
+PaddleGauge uses the Environment Agency's publicly available flood-monitoring API.
+
+[Environment Agency API documentation](https://environment.data.gov.uk/flood-monitoring/doc/reference)
+
+The application retrieves monitoring station information, latest available readings and typical range data.
 
 ## Roadmap
 
-PaddleGauge is an early build. Improvements are already well underway, with a longer-term vision to become the go-to knowledge platform for paddlers — not just a gauge viewer, but a place where community experience is attached to river levels.
+### Application functionality
 
-### In progress
+- [x] River search and autocomplete
+- [x] Monitoring station cards
+- [x] Latest available gauge readings
+- [x] River level classifications
+- [ ] Reading timestamps and stale data indicators
+- [ ] Reading trend indicators
+- [ ] Historical river level graphs
+- [ ] Favourite rivers and gauges
+- [ ] Interactive gauge mapping
+- [ ] UK-wide river monitoring
 
-- **Desktop and tablet view** - expand beyond mobile-first to serve desktop and tablet users
-- **Backend with scheduled data fetching** — a server will fetch and cache data every 15 minutes, matching the API's update frequency, significantly improving load times for rivers with many stations
-- **Altitude-based station ordering** — stations ordered source to sea using elevation data, giving a more intuitive picture of how a river is running along its length
-- **Reading trend indicator** — a trajectory arrow showing whether a station's level is rising or falling based on recent readings
-- **Improved measure selection** — smarter logic to always surface the most relevant reading type for paddlers
-- **Interactive mapping** — plot river gauges on a map and allow users to select gauges directly
-- **Expansion** - expand to cover the entire UK by fetching Welsh, Scottish and Northern Irish APIs
+### Engineering improvements
 
-### Coming next: 
-#### 1) Make it useful for paddlers
+- [ ] Improve reading selection and classification accuracy
+- [ ] Improve API error handling and resilience
+- [ ] Separate API, data processing and rendering logic
+- [ ] Introduce automated testing
+- [ ] Improve accessibility and responsive layouts
+- [ ] Introduce backend data fetching and caching
+- [ ] Implement continuous integration
 
-- Level history graphs (last 24h / 7 days)
-- Save favourite gauges
-- Go into gauges on a river for a more detailed view of the data
+## Long-Term Vision
 
-#### 2) Paddler intelligence
+The long-term ambition for PaddleGauge is to become a comprehensive river intelligence platform for paddlers, combining environmental data with community knowledge.
 
-This is where PaddleGauge really starts to differentiate. The goal is to attach paddler knowledge to gauge levels:
+Potential future functionality includes:
 
-- Log paddle sessions and attach ratings to a gauge level ("1.4m – perfect level", "1.8m – pushy")
-- Push notifications to collect the data 
-- Collate paddling behaviour data from these ratings
-- Hazard reports — downed trees, broken weirs, and access issues that display for set time periods
-- Community level comments and recommended runnable ranges
-
-#### 3) Smart features
-
-- Level alerts — notify when a river reaches a runnable level or when it is approaching empty or flood
-- Rainfall correlation — show upstream rainfall data
-- Level forecasts based on recent trends
+- Community-recommended paddling levels
+- River hazard and condition reports
 - Personal paddling history
-- Location sharing as a safe paddling feature
+- River level alerts
+- Rainfall correlation and level forecasting
 
-#### 4) Community layer
+The aim is to provide meaningful context around river readings, rather than simply displaying numerical data.
 
-- User accounts
-- River condition reports and community photos
-- Hazard warning updates and comments
-- Recommended lines and portages
+## Motivation
 
-This is the long-term plan for the product — paddler knowledge attached to levels that anyone can pull from a public API, but no one else has.
+As a keen whitewater kayaker, I wanted to build an application that makes accessing and interpreting river level data easier.
 
-#### 5) Premium (if commercialised)
+PaddleGauge combines my interest in paddling with software engineering, providing an opportunity to solve a real-world problem whilst developing my technical skills.
 
-A freemium model: free tier covers gauges and basic levels, paid tier unlocks alerts, history, forecasts and trip planning tools.
+## Data Attribution
 
-## The vision
+This application uses Environment Agency flood and river level data from the real-time data API.
 
-> *"Strava meets weather and river level planning for paddlers."*
+## Disclaimer
 
-A place to check levels, conditions, hazards, session history and community reports — all in one place.
+PaddleGauge is an independent application and is not affiliated with the Environment Agency.
 
-## Data attribution
+River readings may be delayed, incomplete or inaccurate. Level classifications are indicative and do not determine whether a river is safe or suitable for paddling.
 
-This app uses Environment Agency flood and river level data from the real-time data API (Beta).
+Users should independently assess river conditions, weather, hazards and their own abilities before entering the water.
