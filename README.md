@@ -5,6 +5,7 @@ PaddleGauge is a river level monitoring application designed for whitewater kaya
 The application provides access to recent river level readings across England using the Environment Agency's flood-monitoring API, presenting gauge data through a simple, mobile-first interface.
 
 **Status:** In active development.
+<img width="2560" height="1313" alt="PaddleGauge application showing a search of the River Thames and the returned readings" src="https://github.com/user-attachments/assets/856eed3c-4769-4f77-af9f-29fa39d013c4" />
 
 **Live application:** [paddlegauge.netlify.app](https://paddlegauge.netlify.app)
 
